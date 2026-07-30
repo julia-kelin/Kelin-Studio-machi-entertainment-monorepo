@@ -1,0 +1,265 @@
+/* ============================================================================
+   Organiser / admin console shell.
+   ≥1024   96px icon rail on the left, sticky topbar on the right
+   <1024   topbar + horizontally scrolling section tabs (a 9-item bottom bar
+           would be unusable; a scrolling tab strip is the honest pattern)
+   ========================================================================== */
+
+.shell {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  min-height: calc(100vh - var(--demobar-h));
+}
+@media (max-width: 1023px) {
+  .shell { grid-template-columns: 1fr; }
+  .rail { display: none; }
+}
+
+.rail {
+  background: var(--surface-soft);
+  border-right: 1px solid var(--hairline);
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: sticky;
+  top: var(--demobar-h);
+  height: calc(100vh - var(--demobar-h));
+  overflow-y: auto;
+}
+.railLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 16px;
+  min-height: 44px;
+}
+.railBtn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: center;
+}
+.railBtn:hover { background: var(--surface-strong-hover); text-decoration: none; color: var(--ink); }
+.railBtnOn { background: var(--surface-strong); }
+.railFoot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.main { min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  min-height: 60px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+  padding: 10px var(--gutter);
+  background: var(--canvas);
+  position: sticky;
+  top: var(--demobar-h);
+  z-index: 40;
+}
+.orgName { display: flex; flex-direction: column; min-width: 0; }
+.topActions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: var(--radius-full);
+  background: var(--surface-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Mobile section tabs */
+.tabStrip {
+  display: none;
+  gap: 8px;
+  padding: 10px var(--gutter);
+  border-bottom: 1px solid var(--hairline);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--canvas);
+  position: sticky;
+  top: calc(var(--demobar-h) + 60px);
+  z-index: 39;
+}
+.tabStrip::-webkit-scrollbar { display: none; }
+@media (max-width: 1023px) { .tabStrip { display: flex; } }
+.tab {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--canvas);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--body);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.tabOn { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.tab:hover { text-decoration: none; }
+
+.body { flex: 1; padding: clamp(18px, 3vw, 32px) var(--gutter); background: var(--canvas); }
+
+.pageHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+.h1 { font-size: var(--type-display-sm); }
+
+/* ---------- Stat cards ---------- */
+.statCard {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+}
+.statDark { border: 2px solid var(--ink); background: var(--surface-dark); color: #fff; }
+.progress {
+  margin-top: 10px;
+  height: 4px;
+  background: var(--surface-strong);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progressFill { height: 4px; background: var(--ink); }
+
+/* ---------- Bar chart ---------- */
+.chart {
+  margin-top: var(--space-md);
+  height: clamp(140px, 22vw, 200px);
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 2px;
+}
+.bar { flex: 1; border-radius: 3px 3px 0 0; background: var(--ink); min-width: 3px; }
+.barRecent { background: var(--primary); }
+
+/* ---------- Responsive data table ---------- */
+.table {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.thead {
+  display: grid;
+  gap: 12px;
+  padding: 12px var(--space-md);
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--hairline);
+}
+.trow {
+  display: grid;
+  gap: 12px;
+  padding: 14px var(--space-md);
+  border-bottom: 1px solid var(--hairline-soft);
+  align-items: center;
+  font-size: 13px;
+}
+.trow:last-child { border-bottom: none; }
+
+/* Card mode. A 8-column grid cannot shrink to 360px without becoming a
+   horizontal-scroll trap, so each row re-renders as a labelled card. */
+.cards { display: flex; flex-direction: column; gap: 12px; }
+.rowCard {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-base);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rowCardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rowCardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+.cell { min-width: 0; }
+.cellLabel {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.cellValue { font-size: 13px; color: var(--ink); min-width: 0; }
+
+.pill {
+  min-height: 26px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--surface-soft);
+  white-space: nowrap;
+}
+.pillStrong { background: var(--surface-strong); }
+.pillBrand { background: var(--primary); }
+.pillFaded { background: var(--primary-disabled); }
+
+.filterRow {
+  margin-top: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.control {
+  min-height: 42px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--canvas);
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Ordering correction. The rules below repeat responsive declarations that are
+   also set in an earlier @media block. CSS Modules emit rules in source order
+   and these selectors have equal specificity, so the later top-level rule was
+   winning and the responsive behaviour never applied. Restating them last is
+   the fix; do not move this block upwards.
+   ------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .rail { display: none; }
+}

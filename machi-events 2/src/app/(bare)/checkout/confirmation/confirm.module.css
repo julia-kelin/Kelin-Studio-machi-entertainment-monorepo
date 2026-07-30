@@ -1,0 +1,48 @@
+.wrap { padding: var(--rhythm-sm) 0 var(--rhythm); }
+.ticket {
+  margin-top: var(--space-xl);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.stub {
+  background: var(--surface-dark);
+  color: #fff;
+  padding: var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+.stubTitle {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 30px);
+  letter-spacing: -1px;
+  margin-top: 8px;
+}
+.qrPlate {
+  background: #fff;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  align-self: flex-start;
+}
+@media (max-width: 520px) {
+  /* Put the scan code first on a phone — it is the thing people open the page
+     for at the door. */
+  .stub { flex-direction: column-reverse; align-items: flex-start; }
+  .qrPlate { align-self: center; }
+}
+.stubBody { padding: var(--space-lg); display: flex; flex-direction: column; gap: 14px; }
+.line { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.line span:first-child { color: var(--body); }
+.line span:last-child { font-family: var(--font-mono); }
+.upsell {
+  margin-top: var(--space-lg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+}

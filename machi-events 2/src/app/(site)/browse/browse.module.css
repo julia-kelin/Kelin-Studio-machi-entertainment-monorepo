@@ -1,0 +1,54 @@
+.hero {
+  background: var(--surface-dark);
+  color: #fff;
+  padding: clamp(48px, 8vw, 80px) 0;
+}
+.heroTitle { color: #fff; font-size: var(--type-display-xl); margin-top: 16px; }
+.filterBar {
+  margin-top: -32px;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 var(--space-lg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filterBar::-webkit-scrollbar { display: none; }
+@media (max-width: 767px) {
+  /* A pill bar with 9 controls cannot centre on a phone — let it bleed and
+     scroll, and drop the rounded shell so the edge cue is honest. */
+  .filterBar {
+    margin-top: -24px;
+    border-radius: var(--radius-lg);
+    min-height: 64px;
+    padding: 0 var(--space-base);
+  }
+}
+.pill {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--canvas);
+  font-size: 14px;
+  cursor: pointer;
+  flex: 0 0 auto;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.pillOn { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
+.pill:hover { text-decoration: none; }
+.divider { width: 1px; height: 32px; background: var(--hairline); flex: 0 0 1px; }
+.panel {
+  margin-top: var(--space-xxl);
+  background: var(--surface-soft);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 3.4vw, 40px);
+}

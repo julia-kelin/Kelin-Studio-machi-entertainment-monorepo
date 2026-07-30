@@ -1,0 +1,158 @@
+.wrap { padding: 32px 0 var(--rhythm); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 320px;
+  gap: var(--space-xl);
+  align-items: start;
+  margin-top: var(--space-lg);
+}
+/* Map is supplementary — it is the first thing to go when width runs out. */
+@media (max-width: 1279px) {
+  .layout { grid-template-columns: 220px minmax(0, 1fr); }
+  .mapAside { display: none; }
+}
+/* Below 1024 the filter rail becomes a sheet, so the list gets the full width. */
+@media (max-width: 1023px) {
+  .layout { grid-template-columns: 1fr; }
+  .filterRail { display: none; }
+}
+
+.filterRail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: sticky;
+  top: var(--sticky-top);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+.count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+.appliedChip {
+  min-height: 32px;
+  padding: 0 6px 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.appliedX {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  flex: 0 0 24px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--surface-strong);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--ink);
+}
+
+.results { display: flex; flex-direction: column; gap: 14px; }
+
+.pager {
+  margin-top: var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+  flex-wrap: wrap;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--hairline);
+}
+.pageBtns { display: flex; gap: 6px; }
+.pageBtn {
+  min-height: 38px;
+  min-width: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--canvas);
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.pageBtnOn { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
+.pageBtnOff {
+  background: var(--surface-soft);
+  color: var(--muted-soft);
+  border-color: var(--hairline-soft);
+  cursor: not-allowed;
+}
+@media (max-width: 520px) {
+  .pager { justify-content: center; }
+  .count { width: 100%; text-align: center; }
+}
+
+/* ---------- Map ---------- */
+.mapAside {
+  position: sticky;
+  top: var(--sticky-top);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mapBox {
+  position: relative;
+  height: 520px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+.mapSvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  z-index: 1;
+}
+.pinOn { border-color: var(--ink); background: var(--ink); color: #fff; z-index: 3; }
+
+/* Full-screen map on tablet/phone, opened from the toolbar toggle. */
+.mapSheetBox {
+  height: 100%;
+  min-height: 60vh;
+  border-radius: 0;
+  border: none;
+}
+
+/* ---------- Filter sheet body ---------- */
+.sheetGroups { display: flex; flex-direction: column; gap: var(--space-lg); }
+
+/* ---------------------------------------------------------------------------
+   Ordering correction. The rules below repeat responsive declarations that are
+   also set in an earlier @media block. CSS Modules emit rules in source order
+   and these selectors have equal specificity, so the later top-level rule was
+   winning and the responsive behaviour never applied. Restating them last is
+   the fix; do not move this block upwards.
+   ------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .filterRail { display: none; }
+}

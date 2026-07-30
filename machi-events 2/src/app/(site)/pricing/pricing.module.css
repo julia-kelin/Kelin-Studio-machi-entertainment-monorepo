@@ -1,0 +1,37 @@
+.calc {
+  margin-top: var(--space-xxl);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 3.4vw, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  /* Sliders above outputs: on a phone you want to see the number change right
+     after the control you just dragged. */
+  .calc { grid-template-columns: 1fr; }
+}
+.sliderLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.range {
+  width: 100%;
+  accent-color: #0a0b0d;
+  height: 32px;
+}
+/* Fatter thumb on touch so the slider is actually draggable with a finger. */
+@media (pointer: coarse) {
+  .range { height: 44px; }
+}
+.outCard {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 3vw, 32px);
+}
+.outDark { background: var(--surface-dark); color: #fff; border: none; }
+.outStrong { border: 2px solid var(--ink); }

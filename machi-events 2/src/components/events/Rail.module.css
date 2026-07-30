@@ -1,0 +1,127 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.circBtn {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.circBtn:hover { border-color: var(--ink); }
+/* Arrow buttons are mouse affordances; a touch device swipes instead. */
+@media (pointer: coarse), (max-width: 767px) {
+  .arrows { display: none; }
+}
+
+/* ---------- Category strip ---------- */
+.catStrip {
+  display: flex;
+  gap: clamp(16px, 3.4vw, 36px);
+  justify-content: space-between;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.catStrip::-webkit-scrollbar { display: none; }
+@media (max-width: 900px) {
+  .catStrip {
+    justify-content: flex-start;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}
+.catBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  flex: 0 0 auto;
+  text-decoration: none;
+  padding: 0;
+}
+.catBtn:hover { color: var(--ink); text-decoration: none; }
+.catCircle {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-full);
+  background: var(--surface-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.catBtn:hover .catCircle { background: var(--surface-strong-hover); }
+@media (max-width: 767px) {
+  .catCircle { width: 62px; height: 62px; }
+  .catBtn { font-size: 12px; gap: 8px; }
+}
+
+/* ---------- Destination tiles ---------- */
+.destTile {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 220px;
+  height: 150px;
+  border: none;
+  border-radius: var(--radius-xl);
+  background: #0a0b0d;
+  color: #fff;
+  text-align: left;
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+  text-decoration: none;
+}
+.destTile:hover { box-shadow: var(--shadow-soft); color: #fff; text-decoration: none; }
+.destPhoto { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.destScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 13, 0.12) 0%, rgba(10, 11, 13, 0.55) 58%, rgba(10, 11, 13, 0.9) 100%);
+}
+.destName {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.destCount {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--on-dark-soft);
+}
+@media (max-width: 640px) {
+  .destTile { flex-basis: 168px; height: 128px; padding: 16px; }
+  .destName { font-size: 19px; }
+}

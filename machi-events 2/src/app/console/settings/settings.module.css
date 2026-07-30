@@ -1,0 +1,12 @@
+.grid {
+  margin-top: var(--space-lg);
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+/* The logo dropzone stacks above the form fields once the two columns would
+   both be too narrow to be usable. */
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+}

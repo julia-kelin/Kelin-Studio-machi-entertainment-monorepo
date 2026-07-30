@@ -1,0 +1,11 @@
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+/* The stat card is a proof panel, not a peer of the headline — it stacks under
+   the copy as soon as two columns stop being comfortable. */
+@media (max-width: 900px) {
+  .heroGrid { grid-template-columns: 1fr; }
+}

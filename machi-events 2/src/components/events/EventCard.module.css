@@ -1,0 +1,350 @@
+/* ============================================================================
+   EventCard — three variants sharing one poster treatment.
+   grid     vertical card, 2:1 poster, used in every 4-up grid and rail
+   list     horizontal row, used in search results and the filtered list
+   compact  thin row, used inside dense panels
+   ========================================================================== */
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+  position: relative;
+}
+.card:hover { text-decoration: none; color: inherit; }
+@media (hover: hover) {
+  .card:hover { box-shadow: var(--shadow-soft); }
+}
+.card:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- Poster ---------- */
+.poster {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(140deg, #16181c 0%, #0a0b0d 60%, #22252b 100%);
+  overflow: hidden;
+}
+.posterGrid { padding-top: 50%; }
+.posterImg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.posterScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(165deg, rgba(10, 11, 13, 0.18) 0%, rgba(10, 11, 13, 0.78) 100%);
+}
+.posterInner {
+  position: absolute;
+  inset: 0;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.posterTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.originalTag {
+  font-weight: 600;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-primary);
+  background: var(--primary);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.posterTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.8px;
+  color: #fff;
+  font-size: clamp(18px, 4.6vw, 22px);
+  line-height: 1.05;
+  max-width: 88%;
+}
+.motif {
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 118px;
+  height: 118px;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* ---------- Poster action buttons ---------- */
+.actions {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+.iconBtn {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: var(--radius-full);
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  color: var(--ink);
+}
+.iconBtn:hover { border-color: var(--ink); }
+.iconBtn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+/* Touch pointers get a slightly larger hit area without changing the visual. */
+@media (pointer: coarse) {
+  .iconBtn { width: 38px; height: 38px; flex-basis: 38px; min-height: 38px; }
+}
+
+/* ---------- Body ---------- */
+.body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.badgeRow {
+  min-height: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge {
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+.badgeCritical { background: var(--ink); color: #fff; }
+.badgeWarn { background: var(--primary); color: var(--on-primary); }
+.badgeInfo { background: var(--surface-strong); color: var(--ink); }
+
+.title {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.titleGrid { min-height: 40px; }
+.dateLine {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--body);
+  letter-spacing: 0.01em;
+}
+.venueLine {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.price {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.orgRow {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--hairline-soft);
+  min-width: 0;
+}
+.orgPlate {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: var(--radius-full);
+  background: var(--surface-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 9px;
+  color: var(--ink);
+}
+.orgName {
+  font-size: 12px;
+  color: var(--body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.followers {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-soft);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Grid variant needs the body to stretch so .orgRow pins to the bottom. */
+.gridCard { display: flex; flex-direction: column; height: 100%; }
+.gridCard .body { flex: 1; }
+
+/* ---------- List variant ---------- */
+.listCard {
+  border-radius: var(--radius-lg);
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-base);
+  align-items: stretch;
+}
+.listPoster {
+  position: relative;
+  flex: 0 0 218px;
+  height: 123px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(140deg, #16181c 0%, #0a0b0d 60%, #22252b 100%);
+}
+.listPoster .cat,
+.listPoster .posterTitle { position: relative; }
+.listPoster .posterTitle { font-size: 15px; line-height: 1.1; }
+.listBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.listBody .title { font-size: 17px; }
+.listActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  flex: 0 0 auto;
+}
+.listActions .iconBtn { box-shadow: none; }
+.promo {
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--surface-strong);
+  color: var(--ink);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+/* Tablet: shrink the poster rather than wrap the row. */
+@media (max-width: 1023px) {
+  .listPoster { flex-basis: 176px; height: 104px; }
+}
+/* Phone: the column of action buttons would eat the copy width, so it moves
+   into the poster corner and the poster becomes a thumbnail. */
+@media (max-width: 640px) {
+  .listCard { gap: var(--space-sm); padding: 12px; }
+  .listPoster {
+    flex-basis: 108px;
+    height: 88px;
+    padding: 8px;
+  }
+  .listPoster .posterTitle { font-size: 11px; letter-spacing: -0.3px; }
+  .listPoster .cat { font-size: 8px; }
+  .listBody .title { font-size: 15px; }
+  .listActions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    flex-direction: row;
+  }
+  .listBody { padding-right: 44px; }
+  .listActions .iconBtn { background: rgba(255, 255, 255, 0.92); }
+}
+
+/* ---------- Compact variant ---------- */
+.compactCard {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-md);
+}
+.compactThumb {
+  position: relative;
+  flex: 0 0 72px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(140deg, #16181c, #0a0b0d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.compactThumb span {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #fff;
+  letter-spacing: 0.08em;
+}
+.compactBody { flex: 1; min-width: 0; }
+.compactTitle {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.compactMeta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.compactPrice {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Rail item width: one-and-a-bit cards visible on a phone so the row reads as
+   scrollable without an explicit affordance. */
+.railItem { flex: 0 0 288px; }
+@media (max-width: 640px) {
+  .railItem { flex-basis: 78vw; max-width: 300px; }
+}

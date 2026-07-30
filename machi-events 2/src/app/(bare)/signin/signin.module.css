@@ -1,0 +1,40 @@
+.page {
+  min-height: calc(100vh - var(--demobar-h));
+  background: linear-gradient(135deg, #16181c 0%, #0a0b0d 60%, #23262d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 6vw, 64px) var(--gutter);
+}
+.card {
+  width: 470px;
+  max-width: 100%;
+  background: var(--canvas);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 5vw, 40px);
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+.divider > span:first-child,
+.divider > span:last-child {
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+.oauth { display: flex; gap: 12px; }
+.oauthBtn {
+  flex: 1;
+  min-height: 48px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+}
+.oauthBtn:hover { background: var(--surface-soft); }

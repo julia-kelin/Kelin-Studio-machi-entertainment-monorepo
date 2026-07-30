@@ -1,0 +1,327 @@
+/* ---------- Ticket picker ---------- */
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 361px;
+  min-height: 0;
+  flex: 1;
+}
+/* The order-summary rail folds under the tier list once there is no room for a
+   361px column; on a phone the running total moves into the sticky footer. */
+@media (max-width: 900px) {
+  .picker { grid-template-columns: 1fr; }
+  .summaryRail { display: none; }
+}
+
+.tierPane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.tierHead {
+  min-height: 72px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px var(--space-md);
+  text-align: center;
+}
+.tierList {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+@media (max-width: 640px) {
+  .tierList { padding: var(--space-base); }
+}
+
+.tier {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+.tierTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.stepBtn {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-full);
+  background: var(--canvas);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stepBtn:hover:not(:disabled) { border-color: var(--ink); }
+.stepBtn:disabled { color: var(--muted-soft); cursor: not-allowed; }
+.qty {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 16px;
+  min-width: 22px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.tierMeta {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline-soft);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.leftPill {
+  margin-left: auto;
+  min-height: 26px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--surface-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink);
+}
+@media (max-width: 520px) {
+  .leftPill { margin-left: 0; }
+  .tierTop { align-items: flex-start; }
+}
+
+/* ---------- Summary rail ---------- */
+.summaryRail {
+  background: var(--surface-soft);
+  border-left: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.summaryPoster {
+  position: relative;
+  height: 180px;
+  background: linear-gradient(135deg, #16181c, #0a0b0d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.summaryPosterImg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.55;
+}
+.summaryPosterTitle {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: #fff;
+  letter-spacing: -1px;
+}
+.summaryBody {
+  flex: 1;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.line span:first-child { color: var(--body); }
+.line span:last-child { font-family: var(--font-mono); color: var(--ink); }
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+/* Mobile: a compact total strip pinned above the footer buttons. */
+.mobileTotal {
+  display: none;
+  padding: 12px var(--space-base);
+  border-top: 1px solid var(--hairline);
+  background: var(--surface-soft);
+  flex-direction: column;
+  gap: 6px;
+}
+@media (max-width: 900px) {
+  .mobileTotal { display: flex; }
+}
+
+/* ---------- Agent chat ---------- */
+.fabWrap {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+/* Clear the sticky buy bar on phones. */
+@media (max-width: 1023px) {
+  .fabWrap { bottom: calc(78px + var(--safe-b) + 12px); }
+}
+.fab {
+  min-height: 52px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(10, 11, 13, 0.18);
+}
+.fab:hover { background: var(--surface-dark-hover); }
+.fabDot {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+@media (max-width: 520px) {
+  .fabLabel { display: none; }
+  .fab { padding: 0 16px; }
+}
+
+.agentHead {
+  padding: 16px var(--space-md);
+  background: var(--surface-dark);
+  color: #fff;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.agentPlate {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+.agentClose {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.agentLog {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.agentNote {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--body);
+  background: var(--surface-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+.msg {
+  max-width: 88%;
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.msgYou { align-self: flex-end; background: var(--surface-strong); color: var(--ink); }
+.msgAgent { align-self: flex-start; background: var(--surface-dark); color: #fff; }
+.typing {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  animation: m-blink 900ms infinite;
+}
+.seedRow {
+  padding: 12px 18px;
+  padding-bottom: calc(12px + var(--safe-b));
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  background: var(--canvas);
+}
+.seed {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--canvas);
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.seed:hover { border-color: var(--ink); background: var(--surface-soft); }
+
+/* Desktop agent panel is a floating 380px card, not a centred modal. */
+.agentPanel {
+  width: 380px;
+  max-width: calc(100vw - 2 * var(--gutter));
+  height: 520px;
+  max-height: calc(100vh - 160px);
+}

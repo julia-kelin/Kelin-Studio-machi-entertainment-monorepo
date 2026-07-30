@@ -1,0 +1,110 @@
+/* Presenter bar. Sticks above the site header and drives --demobar-h. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+  min-height: 40px;
+  padding: 6px var(--gutter);
+  background: var(--surface-dark);
+  color: var(--on-dark);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bar::-webkit-scrollbar { display: none; }
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.meta {
+  font-size: 12px;
+  color: var(--on-dark-soft);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.label {
+  font-size: 11px;
+  color: var(--on-dark-soft);
+  white-space: nowrap;
+}
+.jump {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-dark-elevated);
+  color: var(--on-dark);
+  border: 1px solid var(--hairline-dark);
+  font-size: 12px;
+  max-width: 190px;
+}
+.roles {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--surface-dark-elevated);
+  border-radius: var(--radius-pill);
+}
+.role {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--on-dark-soft);
+}
+.roleOn {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.hide {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--on-dark-soft);
+  cursor: pointer;
+  padding: 0;
+}
+.hide:hover { color: #fff; }
+@media (max-width: 900px) {
+  .meta { display: none; }
+}
+@media (max-width: 640px) {
+  .label { display: none; }
+  .jump { max-width: 128px; }
+  .role { padding: 0 9px; }
+}
+
+/* Touch pointers: the presenter chrome still has to be tappable, so every
+   control here clears 32px (compact chrome, but not a 14px hit box). */
+@media (pointer: coarse) {
+  .jump { height: 34px; }
+  .role { height: 32px; min-height: 32px; padding: 0 12px; }
+  .hide { width: 34px; height: 34px; min-height: 34px; display: inline-flex; align-items: center; justify-content: center; }
+  .roles { padding: 2px; }
+}

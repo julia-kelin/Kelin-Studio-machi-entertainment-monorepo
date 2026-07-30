@@ -1,0 +1,263 @@
+/* ---------- Poster hero + gallery ---------- */
+.hero {
+  position: relative;
+  height: clamp(240px, 44vw, 420px);
+  background: linear-gradient(135deg, #16181c 0%, #0a0b0d 55%, #23262d 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.heroImg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 13, 0.35) 0%, rgba(10, 11, 13, 0.72) 100%);
+}
+.heroRings { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.12; }
+.heroInner { position: relative; text-align: center; padding: 0 clamp(56px, 12vw, 80px); }
+.heroKicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.heroPoster {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-poster);
+  line-height: 1;
+  letter-spacing: -2px;
+  color: #fff;
+  margin-top: 14px;
+}
+.heroMeta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 14px;
+}
+.galBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(10, 11, 13, 0.5);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.galPrev { left: 12px; }
+.galNext { right: 12px; }
+.galDots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.galDots { gap: 0; }
+/* The visible dot stays 8px, but the button carries a 28px transparent hit
+   area so it is tappable without redesigning the indicator. */
+.dot {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.4);
+  transition: width var(--duration-fast) var(--ease-out);
+}
+.dotOn::before { width: 22px; background: var(--primary); }
+
+/* ---------- Body layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: clamp(28px, 4.6vw, 64px);
+  align-items: start;
+  padding: 40px 0 var(--rhythm);
+}
+/* Below 1024 the purchase card is replaced by a sticky bottom buy bar, and the
+   tier list is folded into the page content instead. */
+@media (max-width: 1023px) {
+  .layout { grid-template-columns: 1fr; }
+  .buyAside { display: none; }
+  .layout { padding-bottom: calc(var(--rhythm) + 84px); }
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+.evBadge {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  padding: 0 12px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.evTitle { font-size: var(--type-display-lg); margin-top: 16px; }
+.titleActions { display: flex; gap: 8px; flex: 0 0 auto; }
+.roundBtn {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.roundBtn:hover { border-color: var(--ink); }
+
+.orgCard {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.orgPlate {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: var(--radius-full);
+  background: var(--surface-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 17px;
+}
+.orgMeta { flex: 1; min-width: 180px; }
+
+.metaList { margin-top: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-base); }
+.metaRow { display: flex; align-items: flex-start; gap: 14px; }
+.metaIcon { flex: 0 0 20px; margin-top: 2px; color: var(--ink); }
+
+.block { margin-top: var(--space-xxl); }
+.blockTitle { margin-bottom: var(--space-base); }
+
+.goodGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+@media (max-width: 760px) { .goodGrid { grid-template-columns: 1fr; } }
+
+.kvRow { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+.kvRow span:first-child { color: var(--muted); }
+.kvRow span:last-child { color: var(--ink); text-align: right; }
+
+.lineupGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .lineupGrid { grid-template-columns: 1fr; } }
+.lineupRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+}
+
+.agendaRow {
+  display: flex;
+  gap: var(--space-lg);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.agendaTime {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+  flex: 0 0 80px;
+}
+@media (max-width: 520px) {
+  .agendaRow { gap: var(--space-sm); }
+  .agendaTime { flex-basis: 62px; font-size: 12px; }
+}
+
+/* ---------- Purchase card (desktop) ---------- */
+.buyAside {
+  position: sticky;
+  top: var(--sticky-top);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+}
+.buyCard {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-soft);
+  background: var(--canvas);
+}
+.buyPrice { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tierMini { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.miniMap {
+  position: relative;
+  height: 132px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+/* ---------- Sticky buy bar (tablet + phone) ---------- */
+.buyBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 65;
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12px var(--gutter);
+  padding-bottom: calc(12px + var(--safe-b));
+  background: var(--canvas);
+  border-top: 1px solid var(--hairline);
+  box-shadow: 0 -6px 20px rgba(10, 11, 13, 0.06);
+}
+@media (max-width: 1023px) { .buyBar { display: flex; } }
+.buyBarPrice { display: flex; flex-direction: column; min-width: 0; }
+.buyBarCta { flex: 1; max-width: 240px; margin-left: auto; }
+
+/* Inline tier list, shown only where the aside is hidden. */
+.tiersInline { display: none; }
+@media (max-width: 1023px) { .tiersInline { display: block; } }

@@ -1,0 +1,299 @@
+[
+  {
+    "vp": "mobile-360",
+    "route": "checkout",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "mobile-360",
+    "route": "console-agent",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "mobile-390",
+    "route": "checkout",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "mobile-390",
+    "route": "console-agent",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "mobile-414",
+    "route": "checkout",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "mobile-414",
+    "route": "console-agent",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "tablet-768",
+    "route": "checkout",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "tablet-768",
+    "route": "console-agent",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "tablet-1024",
+    "route": "events-faceted",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "tablet-1024",
+    "route": "checkout",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  },
+  {
+    "vp": "tablet-1024",
+    "route": "console-agent",
+    "small_targets": [
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "w": 18,
+        "h": 18,
+        "disp": "block"
+      }
+    ]
+  }
+]

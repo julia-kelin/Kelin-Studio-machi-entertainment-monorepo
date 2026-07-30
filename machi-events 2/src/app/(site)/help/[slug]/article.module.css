@@ -1,0 +1,19 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+/* On-this-page nav is redundant once the article is a single narrow column —
+   it moves above the body as a compact index instead of a sticky rail. */
+@media (max-width: 1023px) {
+  .layout { grid-template-columns: 1fr; }
+  .aside { order: -1; }
+  .asideCard { position: static; }
+}
+.aside { display: flex; flex-direction: column; gap: 16px; position: sticky; top: var(--sticky-top); }
+.asideCard { }
+.prose h2 { margin-top: 32px; }
+.prose p { font-size: clamp(15px, 1.5vw, 17px); line-height: 1.65; color: var(--body); }
+.prose ol { margin: 10px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.8; color: var(--body); }
+.prose strong { color: var(--ink); }

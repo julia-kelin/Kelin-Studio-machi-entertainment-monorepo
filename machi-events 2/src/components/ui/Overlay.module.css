@@ -1,0 +1,153 @@
+/* Shared shell for modals, bottom sheets and side drawers.
+   Desktop = centred dialog. Mobile = bottom sheet with a grab handle.
+   Drawer   = right-edge panel on desktop, bottom sheet on mobile. */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 11, 13, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  animation: m-fadein 160ms var(--ease-out);
+}
+
+.panel {
+  background: var(--canvas);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 64px rgba(10, 11, 13, 0.24);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+  max-height: min(90vh, 900px);
+}
+
+.sizeSm { max-width: 470px; }
+.sizeMd { max-width: 720px; }
+.sizeLg { max-width: 1080px; }
+
+/* --- Right drawer (desktop) --- */
+.drawerScrim {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+}
+.drawer {
+  width: 400px;
+  max-width: 100%;
+  max-height: none;
+  height: 100%;
+  border-radius: 0;
+  border-left: 1px solid var(--hairline);
+  animation: m-slide-in 220ms var(--ease-out);
+}
+
+/* --- Mobile: everything becomes a bottom sheet --- */
+@media (max-width: 767px) {
+  .scrim {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .panel {
+    max-width: none;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: 92vh;
+    animation: m-slide-up 240ms var(--ease-out);
+    box-shadow: var(--shadow-sheet);
+  }
+  .drawer {
+    width: 100%;
+    height: auto;
+    border-left: none;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: 92vh;
+    animation: m-slide-up 240ms var(--ease-out);
+  }
+  /* Full-bleed variant for search / agent chat, which want the whole screen. */
+  .full {
+    border-radius: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  .handle {
+    display: block;
+  }
+}
+
+.handle {
+  display: none;
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--hairline);
+  margin: 10px auto 0;
+  flex: 0 0 auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 16px var(--space-md);
+  border-bottom: 1px solid var(--hairline);
+  flex: 0 0 auto;
+  min-height: 60px;
+}
+.headTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.closeBtn {
+  margin-left: auto;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--surface-strong);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.closeBtn:hover { background: var(--surface-strong-hover); }
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-md);
+  min-height: 0;
+}
+
+.foot {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--hairline);
+  padding: var(--space-base) var(--space-md);
+  padding-bottom: calc(var(--space-base) + var(--safe-b));
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  justify-content: flex-end;
+  background: var(--canvas);
+}
+@media (max-width: 520px) {
+  .foot > * { flex: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   Ordering correction. The rules below repeat responsive declarations that are
+   also set in an earlier @media block. CSS Modules emit rules in source order
+   and these selectors have equal specificity, so the later top-level rule was
+   winning and the responsive behaviour never applied. Restating them last is
+   the fix; do not move this block upwards.
+   ------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .handle { display: block; }
+}

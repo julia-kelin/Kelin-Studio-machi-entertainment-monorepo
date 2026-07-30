@@ -1,0 +1,181 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  background: var(--surface-dark);
+  color: var(--on-dark);
+  padding: clamp(56px, 9vw, 96px) 0 clamp(52px, 8vw, 88px);
+  overflow: hidden;
+}
+.heroImg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 40%;
+}
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 13, 0.72) 0%, rgba(10, 11, 13, 0.86) 55%, rgba(10, 11, 13, 0.94) 100%);
+}
+.heroInner {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 var(--gutter);
+}
+.heroTitle {
+  color: #fff;
+  margin: 20px 0 0;
+  font-size: var(--type-display-xl);
+}
+.heroSub {
+  max-width: 560px;
+  margin: 20px auto 0;
+  font-size: clamp(15px, 1.4vw, 16px);
+  line-height: 1.5;
+  color: var(--on-dark-soft);
+}
+
+/* Hero search: one pill on desktop; input above a full-width button on phones,
+   because a 44px submit button inside a pill leaves no room for the query. */
+.heroForm {
+  margin: clamp(28px, 4vw, 40px) auto 0;
+  max-width: 760px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 24px;
+  background: var(--canvas);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+}
+.heroInput {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 17px;
+  color: var(--ink);
+}
+.heroSubmit {
+  height: 48px;
+  padding: 0 28px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.heroSubmit:hover { background: var(--primary-active); }
+@media (max-width: 560px) {
+  .heroForm {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--radius-xl);
+  }
+  .heroInput { height: 46px; padding: 0 12px; font-size: 16px; }
+  .heroSubmit { width: 100%; }
+}
+
+.chips {
+  margin: 20px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.chip {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline-dark);
+  border-radius: var(--radius-pill);
+  background: var(--surface-dark-elevated);
+  color: var(--on-dark);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+.chip:hover { border-color: var(--primary); color: var(--primary); }
+@media (max-width: 560px) {
+  /* A wrapped centre-aligned chip cloud looks broken on a narrow screen —
+     switch to a single-scroll row. */
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; }
+}
+
+/* ---------- Originals band ---------- */
+.originals {
+  margin-top: var(--rhythm);
+  background: var(--surface-dark);
+  color: var(--on-dark);
+  padding: clamp(52px, 7vw, 88px) 0;
+}
+.originalsStats {
+  display: flex;
+  gap: var(--space-xxl);
+}
+@media (max-width: 520px) {
+  .originalsStats { gap: var(--space-xl); }
+}
+
+/* ---------- Partner spotlight ---------- */
+.partnerCard {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 2.6vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .partnerCard:hover { box-shadow: var(--shadow-soft); }
+}
+.partnerPlate {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--surface-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* ---------- Organiser CTA band ---------- */
+.ctaBand {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 56px);
+  display: flex;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ctaCopy { flex: 1; min-width: 280px; }
+.ctaSide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+  min-width: 260px;
+}
+@media (max-width: 560px) {
+  .ctaSide { min-width: 0; width: 100%; }
+}

@@ -1,0 +1,180 @@
+.page { background: var(--surface-soft); min-height: 80vh; }
+
+.bar {
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
+  position: sticky;
+  top: var(--demobar-h);
+  z-index: 40;
+}
+.barInner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+}
+.back {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-full);
+  background: var(--canvas);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.timer {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--surface-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.layout {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--gutter) var(--rhythm);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+@media (max-width: 1023px) {
+  .layout { grid-template-columns: 1fr; }
+  /* Summary rail becomes a collapsible block above the form, and the pay
+     action moves into a sticky bottom bar. */
+  .summary { order: -1; position: static; }
+  .summaryPay { display: none; }
+  .layout { padding-bottom: calc(var(--rhythm) + 84px); }
+}
+
+.card {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: clamp(18px, 2.6vw, 24px);
+}
+.evStrip {
+  display: flex;
+  gap: var(--space-base);
+  align-items: center;
+  padding: var(--space-md);
+}
+.evThumb {
+  flex: 0 0 78px;
+  height: 62px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #16181c, #0a0b0d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+@media (max-width: 480px) {
+  .evThumb { flex-basis: 56px; height: 48px; }
+}
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-base); }
+@media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-base); }
+@media (max-width: 600px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+
+.payTiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .payTiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  min-height: 76px;
+}
+.tileOn { border: 2px solid var(--ink); padding: 13px; }
+
+.qrBox {
+  margin-top: var(--space-md);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  gap: var(--space-lg);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.qrPlate {
+  width: 148px;
+  height: 148px;
+  flex: 0 0 148px;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 480px) {
+  .qrBox { justify-content: center; }
+  .qrPlate { flex-basis: 132px; width: 132px; height: 132px; }
+}
+.qrDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: m-blink 800ms infinite;
+}
+
+.summary {
+  position: sticky;
+  top: var(--sticky-top);
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.line { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.line span:first-child { color: var(--body); }
+.line span:last-child { font-family: var(--font-mono); }
+
+/* Sticky pay bar for tablet + phone */
+.payBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12px var(--gutter);
+  padding-bottom: calc(12px + var(--safe-b));
+  background: var(--canvas);
+  border-top: 1px solid var(--hairline);
+  box-shadow: 0 -6px 20px rgba(10, 11, 13, 0.06);
+}
+@media (max-width: 1023px) { .payBar { display: flex; } }
+.payBarCta { flex: 1; margin-left: auto; max-width: 260px; }
