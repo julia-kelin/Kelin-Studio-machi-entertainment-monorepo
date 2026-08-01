@@ -2,9 +2,9 @@
 
 /**
  * Site header.
- *   ≥1024  logo · inline search pill · nav links · currency · saved · Sign in
- *   768–1023  logo · inline search pill · saved · hamburger (links collapse)
- *   <768   logo · search icon · saved · hamburger. The search icon opens a
+ *   ≥1024  logo · inline search pill · nav links · currency · language · Sign in
+ *   768–1023  logo · inline search pill · language · hamburger (links collapse)
+ *   <768   logo · search icon · language · hamburger. The search icon opens a
  *          full-screen sheet with the popular-prompt list, which is the
  *          expected mobile search pattern — a 300px-wide inline pill is not.
  */
@@ -16,7 +16,7 @@ import { useApp } from "@/lib/state/AppProvider";
 import { CURRENCIES } from "@/lib/format";
 import { PROMPTS } from "@/lib/data/search";
 import { Overlay } from "@/components/ui/Overlay";
-import { ArrowRight, Heart, Menu, Search } from "@/components/ui/Icons";
+import { ArrowRight, ChevronDown, Globe, Menu, Search } from "@/components/ui/Icons";
 import s from "./SiteHeader.module.css";
 
 const NAV = [
@@ -28,7 +28,7 @@ const NAV = [
 export function SiteHeader() {
   const router = useRouter();
   const pathname = usePathname();
-  const { currency, setCurrency, saved } = useApp();
+  const { currency, setCurrency, language, setLanguage } = useApp();
   const [q, setQ] = useState("");
   const [drawer, setDrawer] = useState(false);
   const [searchSheet, setSearchSheet] = useState(false);
@@ -103,7 +103,7 @@ export function SiteHeader() {
                 </option>
               ))}
             </select>
-            <SavedButton count={saved.length} />
+            <LanguageMenu />
             <button type="button" className={s.signIn} onClick={() => router.push("/signin")}>
               Sign in
             </button>
@@ -119,7 +119,7 @@ export function SiteHeader() {
             >
               <Search size={18} />
             </button>
-            <SavedButton count={saved.length} />
+            <LanguageMenu compact />
             <button
               type="button"
               className={s.iconBtn}
@@ -158,6 +158,17 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className={s.drawerSection}>
+          <label className="astra-field">
+            Language
+            <select
+              className="astra-input"
+              value={language}
+              onChange={(e) => setLanguage(e.target.value === "zh" ? "zh" : "en")}
+            >
+              <option value="en">English</option>
+              <option value="zh">简体中文</option>
+            </select>
+          </label>
           <label className="astra-field">
             Currency
             <select
@@ -229,11 +240,62 @@ export function SiteHeader() {
   );
 }
 
-function SavedButton({ count }: { count: number }) {
+function LanguageMenu({ compact = false }: { compact?: boolean }) {
+  const { language, setLanguage } = useApp();
+  const details = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (!details.current?.contains(event.target as Node)) details.current?.removeAttribute("open");
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") details.current?.removeAttribute("open");
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+
+  const choose = (next: "en" | "zh") => {
+    setLanguage(next);
+    details.current?.removeAttribute("open");
+  };
+
   return (
-    <Link href="/browse" className={s.iconBtn} aria-label={`Saved events (${count})`}>
-      <Heart size={16} filled={count > 0} />
-      {count > 0 && <span className={s.count}>{count}</span>}
-    </Link>
+    <details ref={details} className={s.languageMenu}>
+      <summary
+        className={[s.languageSummary, compact ? s.languageSummaryCompact : ""].join(" ")}
+        aria-label="Open language menu"
+      >
+        <Globe size={16} />
+        <span>{language === "zh" ? "中文" : "EN"}</span>
+        {!compact && <ChevronDown size={13} />}
+      </summary>
+      <div className={s.languageDropdown} role="menu" aria-label="Choose language">
+        <button
+          type="button"
+          role="menuitemradio"
+          aria-checked={language === "en"}
+          className={language === "en" ? s.languageOptionOn : ""}
+          onClick={() => choose("en")}
+        >
+          <span>English</span>
+          <span className={s.languageCode}>EN</span>
+        </button>
+        <button
+          type="button"
+          role="menuitemradio"
+          aria-checked={language === "zh"}
+          className={language === "zh" ? s.languageOptionOn : ""}
+          onClick={() => choose("zh")}
+        >
+          <span>简体中文</span>
+          <span className={s.languageCode}>中文</span>
+        </button>
+      </div>
+    </details>
   );
 }

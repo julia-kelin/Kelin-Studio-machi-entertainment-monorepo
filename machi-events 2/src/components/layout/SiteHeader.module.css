@@ -113,22 +113,77 @@
   position: relative;
 }
 .iconBtn:hover { border-color: var(--ink); }
-.count {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
+.languageMenu {
+  position: relative;
+  flex: 0 0 auto;
+}
+.languageMenu summary::-webkit-details-marker { display: none; }
+.languageSummary {
+  min-width: 64px;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
-  background: var(--primary);
-  color: var(--on-primary);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
+  background: var(--canvas);
+  color: var(--ink);
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  list-style: none;
+  user-select: none;
+}
+.languageSummary:hover,
+.languageMenu[open] .languageSummary { border-color: var(--ink); }
+.languageSummaryCompact {
+  width: 44px;
+  min-width: 44px;
+  height: 40px;
+  padding: 0;
+  gap: 4px;
+  border-radius: var(--radius-full);
+}
+.languageSummaryCompact span { font-size: 10px; }
+.languageDropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 80;
+  width: 196px;
+  padding: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: 0 16px 40px rgba(10, 11, 13, 0.16);
+}
+.languageDropdown button {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  text-align: left;
+}
+.languageDropdown button:hover { background: var(--surface-soft); }
+.languageDropdown .languageOptionOn {
+  background: var(--surface-strong);
+  font-weight: 700;
+}
+.languageCode {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
 }
 .signIn {
   height: 38px;

@@ -57,7 +57,7 @@ const PAY = [
 ];
 
 export function SiteFooter() {
-  const { currency, setCurrency } = useApp();
+  const { currency, setCurrency, language, setLanguage } = useApp();
 
   return (
     <footer className={s.footer}>
@@ -104,10 +104,14 @@ export function SiteFooter() {
 
         <div className={s.legal}>
           <span className={s.copy}>© 2026 Machi Live Pte Ltd · Singapore</span>
-          <select className={s.legalSelect} aria-label="Locale" defaultValue="en-SG">
-            <option value="en-SG">English (Singapore)</option>
+          <select
+            className={s.legalSelect}
+            aria-label="Language"
+            value={language}
+            onChange={(e) => setLanguage(e.target.value === "zh" ? "zh" : "en")}
+          >
+            <option value="en">English (Singapore)</option>
             <option value="zh">简体中文</option>
-            <option value="ms">Bahasa Melayu</option>
           </select>
           <select
             className={s.legalSelect}
