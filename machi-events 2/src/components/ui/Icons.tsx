@@ -70,6 +70,13 @@ export const Heart = ({ filled, ...p }: P & { filled?: boolean }) => (
   </svg>
 );
 
+export const Globe = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21M12 3C9.6 5.5 8.4 8.5 8.4 12S9.6 18.5 12 21" />
+  </svg>
+);
+
 export const Share = (p: P) => (
   <svg {...base(p)}>
     <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
