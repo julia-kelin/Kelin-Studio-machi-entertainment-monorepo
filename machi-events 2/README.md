@@ -151,8 +151,8 @@ The original yellow is kept as `--astra-yellow` for reference.
 Preserved from the spec: display type stays at **weight 400** at every size;
 one shadow tier only (`0 4px 12px rgba(0,0,0,.04)`); the pill / 24px / full
 radius trio; 150ms ease-out transitions with no scale transforms; semantic
-green and red as text colour only; no emoji; Lucide-geometry icons inlined
-rather than loaded from a CDN.
+green and red as text colour only; no emoji; interface icons sourced from the
+Phosphor React library through the shared `components/ui/Icons` entry point.
 
 Fonts are all local, in `public/fonts/`:
 

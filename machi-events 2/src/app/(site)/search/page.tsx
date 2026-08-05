@@ -17,7 +17,7 @@ import {
   type Chip,
 } from "@/lib/data/search";
 import { EventCard } from "@/components/events/EventCard";
-import { Check, Search } from "@/components/ui/Icons";
+import { Check, Close, Search } from "@/components/ui/Icons";
 import s from "./search.module.css";
 
 const LATENCY_MS = 950;
@@ -36,8 +36,9 @@ function SearchInner() {
 
   // A new query restarts the whole reveal.
   useEffect(() => {
-    window.clearTimeout(timers.current.think);
-    window.clearInterval(timers.current.type);
+    const activeTimers = timers.current;
+    window.clearTimeout(activeTimers.think);
+    window.clearInterval(activeTimers.type);
     if (!script) {
       setPhase("idle");
       setChips([]);
@@ -46,10 +47,10 @@ function SearchInner() {
     setChips(script.chips);
     setPhase("thinking");
     setTyped(0);
-    timers.current.think = window.setTimeout(() => setPhase("answer"), LATENCY_MS);
+    activeTimers.think = window.setTimeout(() => setPhase("answer"), LATENCY_MS);
     return () => {
-      window.clearTimeout(timers.current.think);
-      window.clearInterval(timers.current.type);
+      window.clearTimeout(activeTimers.think);
+      window.clearInterval(activeTimers.type);
     };
   }, [script]);
 
@@ -68,16 +69,17 @@ function SearchInner() {
       return;
     }
     setTyped(0);
-    timers.current.type = window.setInterval(() => {
+    const activeTimers = timers.current;
+    activeTimers.type = window.setInterval(() => {
       setTyped((t) => {
         if (t + 3 >= answer.length) {
-          window.clearInterval(timers.current.type);
+          window.clearInterval(activeTimers.type);
           return answer.length;
         }
         return t + 3;
       });
     }, 22);
-    return () => window.clearInterval(timers.current.type);
+    return () => window.clearInterval(activeTimers.type);
   }, [phase, answer]);
 
   const removeChip = (id: string) => {
@@ -162,18 +164,7 @@ function SearchInner() {
                             aria-label={`Remove ${c.label}`}
                             onClick={() => removeChip(c.id)}
                           >
-                            <svg
-                              width="10"
-                              height="10"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.4"
-                              strokeLinecap="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M6 6l12 12M18 6L6 18" />
-                            </svg>
+                            <Close size={10} weight="bold" />
                           </button>
                         </span>
                       ))}

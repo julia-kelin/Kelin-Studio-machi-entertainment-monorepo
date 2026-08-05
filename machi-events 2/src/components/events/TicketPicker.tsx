@@ -11,6 +11,7 @@ import type { EventDetail } from "@/lib/data/details";
 import { feesFor, money } from "@/lib/format";
 import { useApp } from "@/lib/state/AppProvider";
 import { Overlay } from "@/components/ui/Overlay";
+import { Info, Minus, Plus } from "@/components/ui/Icons";
 import s from "./Ticketing.module.css";
 
 export function TicketPicker({
@@ -25,7 +26,7 @@ export function TicketPicker({
   const router = useRouter();
   const { currency, order, setQty } = useApp();
   const ev = detail.ev;
-  const sel = order.eventId === ev.id ? order.sel : {};
+  const sel = useMemo(() => (order.eventId === ev.id ? order.sel : {}), [ev.id, order]);
 
   const lines = useMemo(
     () =>
@@ -67,9 +68,9 @@ export function TicketPicker({
               Fees{" "}
               <abbr
                 title="Stripe Singapore: 3.4% + S$0.50 per transaction"
-                style={{ textDecoration: "none", cursor: "help" }}
+                style={{ display: "inline-flex", textDecoration: "none", cursor: "help" }}
               >
-                ⓘ
+                <Info size={14} weight="bold" aria-label="Fee information" />
               </abbr>
             </span>
             <span>{m(fees)}</span>
@@ -146,7 +147,7 @@ export function TicketPicker({
                         disabled={qty === 0}
                         onClick={() => setQty(ev.id, t.id, qty - 1)}
                       >
-                        −
+                        <Minus size={14} weight="bold" />
                       </button>
                       <span className={s.qty} aria-live="polite">
                         {qty}
@@ -158,7 +159,7 @@ export function TicketPicker({
                         disabled={soldOut || qty >= t.left}
                         onClick={() => setQty(ev.id, t.id, qty + 1)}
                       >
-                        +
+                        <Plus size={14} weight="bold" />
                       </button>
                     </div>
                   </div>

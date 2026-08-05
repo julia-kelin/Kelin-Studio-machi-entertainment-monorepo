@@ -4,6 +4,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { GEN_STEPS } from "@/lib/data/console";
+import { CheckCircle, Circle } from "@/components/ui/Icons";
 
 const DEFAULT_PROMPT =
   "A 150-minute promenade circus show for 400 people a night at Marina Bay Sands, six acts across three neon-lit rooms, second season, tickets from S$48";
@@ -76,8 +77,12 @@ export default function GeneratePage() {
                 color: step >= i ? "var(--ink)" : "var(--muted-soft)",
               }}
             >
-              <span className="astra-mono" style={{ width: 14 }}>
-                {step > i ? "✓" : step === i ? "•" : "○"}
+              <span aria-hidden="true" style={{ width: 16, flex: "0 0 16px" }}>
+                {step > i ? (
+                  <CheckCircle size={16} weight="fill" />
+                ) : (
+                  <Circle size={16} weight={step === i ? "fill" : "regular"} />
+                )}
               </span>
               {label}
             </div>

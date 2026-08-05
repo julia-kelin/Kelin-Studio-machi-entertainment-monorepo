@@ -1,0 +1,169 @@
+.root {
+  --nav-pill-width: 96px;
+  --nav-pill-height: 38px;
+  --nav-pill-radius: var(--radius-pill);
+  --nav-pill-padding-x: 12px;
+  --nav-pill-gap: 7px;
+  --nav-pill-font-size: 13px;
+  --nav-pill-font-weight: 600;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.trigger {
+  width: var(--nav-pill-width);
+  height: var(--nav-pill-height);
+  padding: 0 var(--nav-pill-padding-x);
+  border: 1px solid var(--hairline);
+  border-radius: var(--nav-pill-radius);
+  background: var(--canvas);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nav-pill-gap);
+  font: inherit;
+  font-size: var(--nav-pill-font-size);
+  font-weight: var(--nav-pill-font-weight);
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.trigger:hover {
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.root[data-open] .trigger {
+  border-color: var(--primary-active);
+  background: var(--surface-soft);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 32%, transparent);
+}
+
+.trigger:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.leadingIcon,
+.chevron {
+  flex: 0 0 auto;
+}
+
+.triggerLabel {
+  min-width: 0;
+  text-align: center;
+}
+
+.chevron {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.root[data-open] .chevron {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 80;
+  width: max(196px, 100%);
+  padding: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: 0 16px 40px rgba(10, 11, 13, 0.16);
+}
+
+.option {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.option:hover,
+.option:focus-visible {
+  background: var(--surface-soft);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.optionSelected {
+  background: var(--surface-strong);
+  font-weight: 600;
+}
+
+.optionMeta {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.fullWidth,
+.fullWidth .trigger {
+  width: 100%;
+}
+
+.fullWidth .trigger {
+  justify-content: flex-start;
+}
+
+.fullWidth .triggerLabel {
+  flex: 1;
+  text-align: left;
+}
+
+.fullWidth .menu {
+  width: 100%;
+}
+
+@media (max-width: 359px) {
+  .root:not(.fullWidth) {
+    --nav-pill-width: 84px;
+    --nav-pill-padding-x: 10px;
+    --nav-pill-gap: 6px;
+  }
+}
+
+@media (pointer: coarse) {
+  .root {
+    --nav-pill-height: 44px;
+  }
+
+  .option {
+    min-height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .chevron {
+    transition: none;
+  }
+}
