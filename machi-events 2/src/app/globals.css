@@ -211,11 +211,13 @@ select {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  /* The chevron is painted as a background image. Component classes routinely
+  /* Official Phosphor CaretDown (bold) geometry. The chevron is painted as a
+     background image because native select controls cannot contain React
+     children. Component classes routinely
      set the `background` shorthand (e.g. `background: var(--canvas)`), which
      silently resets background-image/repeat and leaves a tiled row of arrows —
      so these four longhands are forced, exactly as the source prototype did. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M4 6.5 8 10.5 12 6.5' fill='none' stroke='%230A0B0D' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%20256%20256'%3E%3Cpath d='M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z' fill='%230A0B0D'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: right 14px center !important;
   background-size: 16px 16px !important;
@@ -225,7 +227,7 @@ select {
   padding-right: 36px !important;
 }
 select[data-dark="true"] {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M4 6.5 8 10.5 12 6.5' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%20256%20256'%3E%3Cpath d='M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z' fill='%23FFFFFF'/%3E%3C/svg%3E") !important;
 }
 select option {
   color: var(--ink);

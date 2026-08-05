@@ -13,16 +13,29 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/lib/state/AppProvider";
-import { CURRENCIES } from "@/lib/format";
+import { CURRENCIES, type CurrencyCode } from "@/lib/format";
+import type { Language } from "@/lib/i18n";
 import { PROMPTS } from "@/lib/data/search";
 import { Overlay } from "@/components/ui/Overlay";
-import { ArrowRight, ChevronDown, Globe, Menu, Search } from "@/components/ui/Icons";
+import { ArrowRight, Globe, Menu, Search } from "@/components/ui/Icons";
+import { NavSelectPill, type NavSelectOption } from "@/components/ui/NavSelectPill";
 import s from "./SiteHeader.module.css";
 
 const NAV = [
   { href: "/browse", label: "Browse" },
   { href: "/sell", label: "Sell with Machi" },
   { href: "/help", label: "Help" },
+];
+
+const CURRENCY_OPTIONS: readonly NavSelectOption<CurrencyCode>[] = CURRENCIES.map((code) => ({
+  value: code,
+  label: code,
+  triggerLabel: code,
+}));
+
+const LANGUAGE_OPTIONS: readonly NavSelectOption<Language>[] = [
+  { value: "en", label: "English", triggerLabel: "EN" },
+  { value: "zh", label: "简体中文", triggerLabel: "中文" },
 ];
 
 export function SiteHeader() {
@@ -56,7 +69,7 @@ export function SiteHeader() {
       <header className={s.header}>
         <div className={s.inner}>
           <Link href="/" className={s.logo} aria-label="Machi home">
-            <Image src="/assets/machi-logo.png" alt="Machi" width={120} height={34} priority />
+            <Image src="/assets/machi-logo.png" alt="Machi" width={49} height={34} priority />
           </Link>
 
           {/* Inline search: tablet and up */}
@@ -91,19 +104,19 @@ export function SiteHeader() {
                 {n.label}
               </Link>
             ))}
-            <select
-              className={s.select}
-              aria-label="Currency"
+            <NavSelectPill
+              ariaLabel="Choose currency"
               value={currency}
-              onChange={(e) => setCurrency(e.target.value)}
-            >
-              {CURRENCIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-            <LanguageMenu />
+              options={CURRENCY_OPTIONS}
+              onChange={setCurrency}
+            />
+            <NavSelectPill
+              ariaLabel="Choose language"
+              value={language}
+              options={LANGUAGE_OPTIONS}
+              onChange={setLanguage}
+              leadingIcon={Globe}
+            />
             <button type="button" className={s.signIn} onClick={() => router.push("/signin")}>
               Sign in
             </button>
@@ -119,7 +132,13 @@ export function SiteHeader() {
             >
               <Search size={18} />
             </button>
-            <LanguageMenu compact />
+            <NavSelectPill
+              ariaLabel="Choose language"
+              value={language}
+              options={LANGUAGE_OPTIONS}
+              onChange={setLanguage}
+              leadingIcon={Globe}
+            />
             <button
               type="button"
               className={s.iconBtn}
@@ -158,31 +177,27 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className={s.drawerSection}>
-          <label className="astra-field">
-            Language
-            <select
-              className="astra-input"
+          <div className={s.selectorField}>
+            <span>Language</span>
+            <NavSelectPill
+              ariaLabel="Choose language"
               value={language}
-              onChange={(e) => setLanguage(e.target.value === "zh" ? "zh" : "en")}
-            >
-              <option value="en">English</option>
-              <option value="zh">简体中文</option>
-            </select>
-          </label>
-          <label className="astra-field">
-            Currency
-            <select
-              className="astra-input"
+              options={LANGUAGE_OPTIONS}
+              onChange={setLanguage}
+              leadingIcon={Globe}
+              fullWidth
+            />
+          </div>
+          <div className={s.selectorField}>
+            <span>Currency</span>
+            <NavSelectPill
+              ariaLabel="Choose currency"
               value={currency}
-              onChange={(e) => setCurrency(e.target.value)}
-            >
-              {CURRENCIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
+              options={CURRENCY_OPTIONS}
+              onChange={setCurrency}
+              fullWidth
+            />
+          </div>
           <button
             type="button"
             className="astra-btn astra-btn--ink astra-btn--block"
@@ -237,65 +252,5 @@ export function SiteHeader() {
         </div>
       </Overlay>
     </>
-  );
-}
-
-function LanguageMenu({ compact = false }: { compact?: boolean }) {
-  const { language, setLanguage } = useApp();
-  const details = useRef<HTMLDetailsElement>(null);
-
-  useEffect(() => {
-    const close = (event: PointerEvent) => {
-      if (!details.current?.contains(event.target as Node)) details.current?.removeAttribute("open");
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") details.current?.removeAttribute("open");
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", escape);
-    };
-  }, []);
-
-  const choose = (next: "en" | "zh") => {
-    setLanguage(next);
-    details.current?.removeAttribute("open");
-  };
-
-  return (
-    <details ref={details} className={s.languageMenu}>
-      <summary
-        className={[s.languageSummary, compact ? s.languageSummaryCompact : ""].join(" ")}
-        aria-label="Open language menu"
-      >
-        <Globe size={16} />
-        <span>{language === "zh" ? "中文" : "EN"}</span>
-        {!compact && <ChevronDown size={13} />}
-      </summary>
-      <div className={s.languageDropdown} role="menu" aria-label="Choose language">
-        <button
-          type="button"
-          role="menuitemradio"
-          aria-checked={language === "en"}
-          className={language === "en" ? s.languageOptionOn : ""}
-          onClick={() => choose("en")}
-        >
-          <span>English</span>
-          <span className={s.languageCode}>EN</span>
-        </button>
-        <button
-          type="button"
-          role="menuitemradio"
-          aria-checked={language === "zh"}
-          className={language === "zh" ? s.languageOptionOn : ""}
-          onClick={() => choose("zh")}
-        >
-          <span>简体中文</span>
-          <span className={s.languageCode}>中文</span>
-        </button>
-      </div>
-    </details>
   );
 }
